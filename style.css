@@ -58,12 +58,9 @@ footer { display:flex; justify-content:space-between; gap:12px; color:#777; font
 .file-dialog h2 { font-size:38px; margin:12px 0; } .file-dialog p { color:#d1cbc1; line-height:1.75; }
 .close { float:right; background:none; border:0; color:#eee; font-size:28px; cursor:pointer; }
 .inline { display:inline-block; margin-left:8px; vertical-align:middle; }
-.puzzle-area,.gift-content { border-top:1px solid #3b3434; margin-top:22px; padding-top:18px; }
-.puzzle-area label { display:block; color:#e7c5c0; line-height:1.6; font-size:13px; margin-bottom:10px; }
-.puzzle-controls { display:flex; gap:8px; }
-input { min-width:0; flex:1; background:#111214; color:white; border:1px solid #555; padding:11px; font:13px 'IBM Plex Mono',monospace; }
-.button { background:#8f3034; color:white; border:1px solid #c75a5e; padding:0 14px; font:11px 'IBM Plex Mono',monospace; cursor:pointer; }
-.feedback { font-size:12px; min-height:16px; } .puzzle-reveal { background:#252326; border-left:2px solid var(--red); padding:12px; color:#f0d8d2; font-size:13px; }
+.gift-content { border-top:1px solid #3b3434; margin-top:22px; padding-top:18px; }
+.button { background:#8f3034; color:white; border:1px solid #c75a5e; padding:12px 22px; margin-top:20px; font:11px 'IBM Plex Mono',monospace; letter-spacing:1px; cursor:pointer; }
+.button:hover { background:#a43b40; }
 .hidden { display:none; } .dialog-signoff { color:#d87575 !important; font:10px 'IBM Plex Mono',monospace; letter-spacing:1px; margin-top:25px; }
 @media(max-width:700px) { .topbar { flex-direction:column; } .hero-meta { grid-template-columns:1fr; gap:8px; } .status-row { grid-template-columns:1fr; } .mission-grid { grid-template-columns:repeat(2,1fr); } .section-heading { align-items:start; flex-direction:column; } footer { flex-direction:column; } }
 @media(max-width:420px) { main { padding:22px 14px; } .mission-grid { grid-template-columns:1fr 1fr; gap:8px; } .mission { padding:13px; min-height:145px; } .mission h3 { font-size:19px; } .file-dialog { padding:22px; } }
@@ -282,4 +279,3 @@ input { min-width:0; flex:1; background:#111214; color:white; border:1px solid #
         height: 42px;
     }
 }
-

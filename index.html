@@ -51,7 +51,7 @@
       <span class="archive-count">18 FILES · 1 SUBJECT</span>
     </section>
 
-    <section id="missions" class="mission-grid" aria-live="polite"></section>
+    <section id="missions" class="mission-grid"></section>
 
     <section class="final-panel panel">
       <div class="final-stamp">FINAL CLEARANCE REQUIRED</div>
@@ -67,94 +67,83 @@
     </footer>
   </main>
 
+  <!-- MISSION FILE DIALOG -->
   <dialog id="file-dialog" class="file-dialog">
     <button class="close" id="close-dialog" aria-label="Close file">×</button>
     <div class="eyebrow" id="dialog-number">FILE 01</div>
     <div class="classification inline">CLASSIFIED</div>
     <h2 id="dialog-title">MISSION TITLE</h2>
     <p id="dialog-body"></p>
-    <div id="puzzle-area" class="puzzle-area hidden">
-      <label id="puzzle-question" for="puzzle-answer">Solve the clue to reveal the extra message.</label>
-      <div class="puzzle-controls">
-        <input id="puzzle-answer" type="text" autocomplete="off" placeholder="Enter your answer">
-        <button id="submit-answer" class="button">SUBMIT</button>
-      </div>
-      <p id="puzzle-feedback" class="feedback" aria-live="polite"></p>
-      <div id="puzzle-reveal" class="puzzle-reveal hidden"></div>
-    </div>
+
     <div class="gift-content">
-  <span class="section-kicker">CONTENTS OF THIS FILE</span>
-  <p id="dialog-gift"></p>
+      <span class="section-kicker">CONTENTS OF THIS FILE</span>
+      <p id="dialog-gift"></p>
 
-  <!-- FIRST GIFT: TIC TAC TOE -->
-  <div id="firstGiftGame" class="gift-game hidden">
-    <p class="classified">MISSION 001 // AGENT BEAR'S TRIAL</p>
-    <h3>DEFEAT THE SYSTEM</h3>
-    <p>Win three in a row to recover your access code.</p>
+      <!-- FILE 01: TIC TAC TOE -->
+      <div id="firstGiftGame" class="gift-game hidden">
+        <p class="classified">MISSION 001 // AGENT BEAR'S TRIAL</p>
+        <h3>DEFEAT THE SYSTEM</h3>
+        <p>Win three in a row to recover your access code.</p>
 
-    <div id="gameStatus">Your turn, Agent Bear. You are X.</div>
+        <div id="gameStatus" class="game-status">Your turn, Agent Bear. You are X.</div>
 
-    <div class="tic-tac-toe" id="ticTacToe">
-      <button class="game-cell" data-index="0"></button>
-      <button class="game-cell" data-index="1"></button>
-      <button class="game-cell" data-index="2"></button>
-      <button class="game-cell" data-index="3"></button>
-      <button class="game-cell" data-index="4"></button>
-      <button class="game-cell" data-index="5"></button>
-      <button class="game-cell" data-index="6"></button>
-      <button class="game-cell" data-index="7"></button>
-      <button class="game-cell" data-index="8"></button>
+        <div class="tic-tac-toe" id="ticTacToe">
+          <button type="button" class="game-cell" data-index="0"></button>
+          <button type="button" class="game-cell" data-index="1"></button>
+          <button type="button" class="game-cell" data-index="2"></button>
+          <button type="button" class="game-cell" data-index="3"></button>
+          <button type="button" class="game-cell" data-index="4"></button>
+          <button type="button" class="game-cell" data-index="5"></button>
+          <button type="button" class="game-cell" data-index="6"></button>
+          <button type="button" class="game-cell" data-index="7"></button>
+          <button type="button" class="game-cell" data-index="8"></button>
+        </div>
+
+        <div id="codeReveal" class="code-reveal hidden">
+          <p class="classified">MISSION ACCOMPLISHED</p>
+          <h3>ACCESS CODE RECOVERED</h3>
+          <div class="secret-code">Backdrop</div>
+          <p>Text this access code to Agent Shabs to claim your first surprise.</p>
+          <p class="classified">REPORT BACK TO YOUR HANDLER.</p>
+        </div>
+
+        <button type="button" id="restartGame" class="button">RESTART MISSION</button>
+      </div>
+
+      <!-- FILE 02: WORDLE -->
+      <div id="secondGiftGame" class="gift-game hidden">
+        <p class="classified">MISSION 002 // TOP SECRET</p>
+        <h3>THE FIVE-LETTER ENIGMA</h3>
+        <p>Six attempts. Five letters. Crack the word to recover your access code.</p>
+
+        <div id="wordleStatus" class="game-status">Enter your five-letter guess, Agent Bear.</div>
+
+        <div id="wordleGrid" class="wordle-grid"></div>
+        <div id="wordleKeyboard" class="wordle-keyboard"></div>
+
+        <div id="wordleReveal" class="code-reveal hidden">
+          <p class="classified">MISSION ACCOMPLISHED</p>
+          <h3>ACCESS CODE RECOVERED</h3>
+          <p>Your secret code is:</p>
+          <div class="secret-code">LEWIS</div>
+          <p>Text <strong>LEWIS</strong> to Agent Shabs to receive your second birthday gift.</p>
+          <p class="classified">AWAIT FURTHER INSTRUCTIONS.</p>
+        </div>
+
+        <button type="button" id="wordleRestart" class="button">RESTART MISSION</button>
+      </div>
     </div>
 
-    <div id="codeReveal" class="code-reveal hidden">
-      <p class="classified">MISSION ACCOMPLISHED</p>
-      <h3>ACCESS CODE RECOVERED</h3>
-      <div class="secret-code">Backdrop</div>
-      <p>Text this access code to Agent Shabs to claim your first suprise.</p>
-      <p class="classified">REPORT BACK TO YOUR HANDLER.</p>
-    </div>
-
-    <button id="restartGame" class="button">RESTART MISSION</button>
-  </div>
-</div>
-    <div id="secondGiftGame" class="gift-game hidden">
-    <p class="classified">MISSION 002 // TOP SECRET</p>
-    <h3>THE FIVE-LETTER ENIGMA</h3>
-    <p>Six attempts. Five letters. Crack the word to recover your access code.</p>
-
-    <div id="wordleStatus" class="game-status">
-        Enter your five-letter guess, Agent Bear.
-    </div>
-
-    <div id="wordleGrid" class="wordle-grid"></div>
-
-    <div id="wordleKeyboard" class="wordle-keyboard"></div>
-
-    <div id="wordleReveal" class="code-reveal hidden">
-        <p class="classified">MISSION ACCOMPLISHED</p>
-        <h3>ACCESS CODE RECOVERED</h3>
-        <p>Your secret code is:</p>
-        <div class="secret-code">LEWIS</div>
-        <p>Text <strong>LEWIS</strong> to Agent Shabs to receive your second birthday gift.</p>
-        <p class="classified">AWAIT FURTHER INSTRUCTIONS.</p>
-    </div>
-
-    <button type="button" id="wordleRestart" class="button">
-        RESTART MISSION
-    </button>
-</div>
     <p class="dialog-signoff">END OF TRANSMISSION // AGENT BEAR</p>
   </dialog>
 
   <!-- Background music -->
-<audio id="backgroundMusic" loop>
+  <audio id="backgroundMusic" loop>
     <source src="birthday-song.mp3" type="audio/mpeg">
-</audio>
+  </audio>
 
-<!-- Music control -->
-<button id="musicToggle" class="music-button" type="button">
-    ▶ Play Music
-</button>
-<script src="script.js"></script>
+  <button id="musicToggle" class="music-button" type="button">▶ Play Music</button>
+
+  <script src="script.js"></script>
 </body>
 </html>

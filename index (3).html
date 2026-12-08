@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>OPERATION: 18 (BUT ACTUALLY 19)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand"><span class="status-dot"></span> SPECIAL INVESTIGATION UNIT <span class="muted">/ INDIA DESK</span></div>
+    <div class="classification">TOP SECRET · EYES ONLY</div>
+  </header>
+
+  <main>
+    <section class="hero panel">
+      <div class="eyebrow">CASE FILE <span id="case-number">019-0201</span> · BIRTHDAY OPERATION</div>
+      <h1>OPERATION: <span>18</span></h1>
+      <p class="subtitle">(BUT ACTUALLY 19)</p>
+      <div class="red-rule"></div>
+      <p class="briefing-label">MISSION BRIEFING // AGENT BEAR</p>
+      <p class="briefing">Agent Bear, you have been selected for a highly classified birthday assignment. Eighteen files have been prepared. Each contains a clue, a surprise, or evidence that someone thinks you're pretty special.</p>
+      <div class="hero-meta">
+        <div><span>SUBJECT</span><strong>AGENT BEAR</strong></div>
+        <div><span>OBJECTIVE</span><strong>OPEN 18 FILES</strong></div>
+        <div><span>FINAL DEADLINE</span><strong>01 FEB 2027 · 00:00 IST</strong></div>
+      </div>
+      <p class="warning">NOTICE: FILES remain sealed until their release timestamps. Patience is part of the investigation.</p>
+    </section>
+
+    <section class="status-row">
+      <div class="panel status-card">
+        <span class="section-kicker">CURRENT OPERATION STATUS</span>
+        <strong id="progress">0 / 18 FILES ACCESSED</strong>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+      </div>
+      <div class="panel status-card clock-card">
+        <span class="section-kicker">INDIAN STANDARD TIME</span>
+        <strong id="ist-clock">--:--:--</strong>
+        <span class="muted small">All release times use Asia/Kolkata (IST).</span>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <span class="section-kicker">EVIDENCE ARCHIVE</span>
+        <h2>CLASSIFIED MISSION FILES</h2>
+      </div>
+      <span class="archive-count">18 FILES · 1 SUBJECT</span>
+    </section>
+
+    <section id="missions" class="mission-grid" aria-live="polite"></section>
+
+    <section class="final-panel panel">
+      <div class="final-stamp">FINAL CLEARANCE REQUIRED</div>
+      <h2>THE LAST FILE</h2>
+      <p>Some cases are worth waiting for. The final file is scheduled to open at midnight, when February 1 begins in India.</p>
+      <div id="final-countdown" class="countdown">CALCULATING...</div>
+      <span class="muted small">01 FEBRUARY 2027 · 00:00 IST</span>
+    </section>
+
+    <footer>
+      <span>SIU // INTERNAL BIRTHDAY INVESTIGATION</span>
+      <span>THIS OPERATION IS POWERED BY AFFECTION.</span>
+    </footer>
+  </main>
+
+  <dialog id="file-dialog" class="file-dialog">
+    <button class="close" id="close-dialog" aria-label="Close file">×</button>
+    <div class="eyebrow" id="dialog-number">FILE 01</div>
+    <div class="classification inline">CLASSIFIED</div>
+    <h2 id="dialog-title">MISSION TITLE</h2>
+    <p id="dialog-body"></p>
+    <div id="puzzle-area" class="puzzle-area hidden">
+      <label id="puzzle-question" for="puzzle-answer">Solve the clue to reveal the extra message.</label>
+      <div class="puzzle-controls">
+        <input id="puzzle-answer" type="text" autocomplete="off" placeholder="Enter your answer">
+        <button id="submit-answer" class="button">SUBMIT</button>
+      </div>
+      <p id="puzzle-feedback" class="feedback" aria-live="polite"></p>
+      <div id="puzzle-reveal" class="puzzle-reveal hidden"></div>
+    </div>
+    <div class="gift-content">
+  <span class="section-kicker">CONTENTS OF THIS FILE</span>
+  <p id="dialog-gift"></p>
+
+  <!-- FIRST GIFT: TIC TAC TOE -->
+  <div id="firstGiftGame" class="gift-game hidden">
+    <p class="classified">MISSION 001 // AGENT BEAR'S TRIAL</p>
+    <h3>DEFEAT THE SYSTEM</h3>
+    <p>Win three in a row to recover your access code.</p>
+
+    <div id="gameStatus">Your turn, Agent Bear. You are X.</div>
+
+    <div class="tic-tac-toe" id="ticTacToe">
+      <button class="game-cell" data-index="0"></button>
+      <button class="game-cell" data-index="1"></button>
+      <button class="game-cell" data-index="2"></button>
+      <button class="game-cell" data-index="3"></button>
+      <button class="game-cell" data-index="4"></button>
+      <button class="game-cell" data-index="5"></button>
+      <button class="game-cell" data-index="6"></button>
+      <button class="game-cell" data-index="7"></button>
+      <button class="game-cell" data-index="8"></button>
+    </div>
+
+    <div id="codeReveal" class="code-reveal hidden">
+      <p class="classified">MISSION ACCOMPLISHED</p>
+      <h3>ACCESS CODE RECOVERED</h3>
+      <div class="secret-code">Backdrop</div>
+      <p>Text this access code to Agent Shabs to claim your first suprise.</p>
+      <p class="classified">REPORT BACK TO YOUR HANDLER.</p>
+    </div>
+
+    <button id="restartGame" class="button">RESTART MISSION</button>
+  </div>
+</div>
+    <div id="secondGiftGame" class="gift-game hidden">
+    <p class="classified">MISSION 002 // TOP SECRET</p>
+    <h3>THE FIVE-LETTER ENIGMA</h3>
+    <p>Six attempts. Five letters. Crack the word to recover your access code.</p>
+
+    <div id="wordleStatus" class="game-status">
+        Enter your five-letter guess, Agent Bear.
+    </div>
+
+    <div id="wordleGrid" class="wordle-grid"></div>
+
+    <div id="wordleKeyboard" class="wordle-keyboard"></div>
+
+    <div id="wordleReveal" class="code-reveal hidden">
+        <p class="classified">MISSION ACCOMPLISHED</p>
+        <h3>ACCESS CODE RECOVERED</h3>
+        <p>Your secret code is:</p>
+        <div class="secret-code">LEWIS</div>
+        <p>Text <strong>LEWIS</strong> to Agent Shabs to receive your second birthday gift.</p>
+        <p class="classified">AWAIT FURTHER INSTRUCTIONS.</p>
+    </div>
+
+    <button type="button" id="wordleRestart" class="button">
+        RESTART MISSION
+    </button>
+</div>
+    <p class="dialog-signoff">END OF TRANSMISSION // AGENT BEAR</p>
+  </dialog>
+
+  <!-- Background music -->
+<audio id="backgroundMusic" loop>
+    <source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music control -->
+<button id="musicToggle" class="music-button" type="button">
+    ▶ Play Music
+</button>
+<script src="script.js"></script>
+</body>
+</html>
